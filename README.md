@@ -3,7 +3,7 @@
 Pipeline agéntico con Claude Code que produce los reels de Instagram de mi SaaS, [Cestiapp](https://cestiapp.com): del guion al vídeo publicado, con skills y subagentes propios, revisión automática y calibración con datos reales.
 *An agentic Claude Code pipeline that produces short-form videos for my SaaS. English summary below.*
 
-Lo construí en 2026 y lo voy mejorando con cada tanda de datos. Uso Claude Code a diario desde septiembre de 2025 (empecé en el Curso de Especialización en IA y Big Data); este repositorio es el flujo de varios pasos más completo que he montado.
+Lo construí en 2026 y lo voy mejorando con cada tanda de datos. Uso Claude Code a diario desde noviembre de 2025 (empecé en el Curso de Especialización en IA y Big Data); este repositorio es el flujo de varios pasos más completo que he montado.
 
 ## El flujo
 
