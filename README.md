@@ -37,7 +37,7 @@ skills/
                     QA visual → efectos de sonido → música → QA final
 agents/
   reel-maker.md     Produce las variantes de un reel y corrige los fallos que le devuelven
-  reel-qa.md        Control de calidad de solo lectura: revisa fotogramas y tiempos de voz,
+  reel-qa.md        Control de calidad sin herramientas de edición: revisa fotogramas y tiempos de voz,
                     dictamina APROBADO o una lista exacta de fallos
   reel-audiencia.md Panel fijo de 12 usuarios simulados que puntúa los vídeos a ciegas
 statusline/
@@ -48,7 +48,7 @@ Las skills encadenan otras de terceros (`hooksmith` y `short-form-script` para e
 
 ## Decisiones de diseño
 
-- **Separar quien produce de quien revisa.** `reel-qa` solo tiene herramientas de lectura: mira y dictamina. Los fallos vuelven al mismo `reel-maker` (con su contexto), con un tope de 2 rondas; si no se arreglan, la variante queda eliminada.
+- **Separar quien produce de quien revisa.** `reel-qa` no tiene herramientas de edición (solo Read, Glob, Grep y Bash para sacar fotogramas con ffmpeg): mira y dictamina, no toca el vídeo. `reel-audiencia` está aún más limitado: solo Read y Glob, y no recibe la clave de qué vídeo es cuál. Los fallos vuelven al mismo `reel-maker` (con su contexto), con un tope de 2 rondas; si no se arreglan, la variante queda eliminada.
 - **Comprobaciones que no dependen del modelo.** Antes de que un agente opine, el vídeo pasa por `hf check`, un linter, snapshots en cada momento clave y métricas de movimiento (porcentaje de fotogramas vivos, tramos quietos). Lo que se puede medir no se discute.
 - **Evaluación a ciegas con controles.** La audiencia recibe los vídeos con letras aleatorias y tres reels ya publicados (dos que fracasaron y uno que funcionó). Si no ordena bien los controles, el torneo no se da por fiable.
 - **Calibrar con datos reales.** Cada predicción se compara con las analíticas de Instagram. El panel resultó demasiado optimista, así que la skill corrige su estimación (+12 pp de skip) y lo usa para descartar desastres y criticar el gancho, no para prometer números.
@@ -61,6 +61,6 @@ Las rutas (`D:\cestia-videos`, etc.) son las de mi máquina: las skills están t
 
 ## English summary
 
-A multi-step agentic pipeline, built on Claude Code, that produces Instagram Reels for my SaaS, Cestiapp. Skills chain script writing, TTS voice with word-level timings, programmatic animation (HyperFrames: HTML + GSAP generated from Python), automated visual QA (snapshots, linting, motion metrics) and ffmpeg rendering. An orchestrator skill (`reel-torneo`) then runs a tournament: a producer subagent makes several variants, read-only QA subagents review them in parallel and loop fixes back (max. 2 rounds), and a blind simulated-audience panel scores them against real published controls. Predictions are calibrated against real Instagram analytics, and the rules are versioned as the data changes them.
+A multi-step agentic pipeline, built on Claude Code, that produces Instagram Reels for my SaaS, Cestiapp. Skills chain script writing, TTS voice with word-level timings, programmatic animation (HyperFrames: HTML + GSAP generated from Python), automated visual QA (snapshots, linting, motion metrics) and ffmpeg rendering. An orchestrator skill (`reel-torneo`) then runs a tournament: a producer subagent makes several variants, QA subagents without edit tools review them in parallel and loop fixes back (max. 2 rounds), and a blind simulated-audience panel scores them against real published controls. Predictions are calibrated against real Instagram analytics, and the rules are versioned as the data changes them.
 
 Author: Darío López Garrido · [dariolopez.dev](https://dariolopez.dev)
